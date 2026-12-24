@@ -3,7 +3,7 @@
 
 ##################################### VARIABLES ##########################################
 
-vers="4.03"
+vers="4.04"
 myPID=$$
 myProcName=$( /usr/bin/basename ${0} )
 myUser=$( /bin/echo $( /usr/bin/dscl . read /Users/$(/usr/sbin/scutil <<< "show State:/Users/ConsoleUser" | /usr/bin/awk '/Name :/ && ! /loginwindow/ { print $3 }') RealName ) | /usr/bin/awk -F ': ' '{print $2}' )
@@ -259,7 +259,7 @@ MAIN_DIALOG
 /usr/bin/defaults write edu.stonybrook.LoginTutorial FirstLoginComplete -int 1
 	# Opening Self Service.
 if [ "${myUserShortName}" != "desktopsupport" ]; then
-	/usr/bin/open "/Applications/Self Service+.app"
+	/usr/bin/open "/Applications/Self Service.app"
 fi
 
 /bin/echo "$(myTimeStamp) ${myHost} ${myProcName}[${myPID}]: Ending: ${myProcName}. Version: ${vers}." | /usr/bin/tee -a "${myLog}"
